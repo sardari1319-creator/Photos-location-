@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <title>Photo Location App</title>
+  <style>
+    :root {
+      --bg: #080f20;
+      --panel: #111d38;
+      --panel2: #19294b;
+      --text: #f4f6ff;
+      --muted: #aeb9d5;
+      --blue: #559cff;
+      --cyan: #39c6e8;
+      --purple: #9a78ff;
+      --green: #35c98a;
+      --orange: #ffad55;
+      --pink: #ff6f9f;
+      --red: #ff6878;
+      --line: #293b63;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top left, #172b50 0, #0a1225 48%, #080f20 100%);
+      color: var(--text);
+      font: 15px Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 18px 16px;
+      background: #101a35ed;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(12px);
+    }
+    .head {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { font-size: 21px; margin: 0; letter-spacing: .2px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #5aa7ff, #8c72ff);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 6px 20px #528cff55;
+    }
+    header p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    main { max-width: 1180px; margin: 22px auto; padding: 0 15px; }
+    .card {
+      background: linear-gradient(145deg, #14213f, #101a32);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 18px;
+      margin: 13px 0;
+      box-shadow: 0 12px 30px #0003;
+    }
+    h2 { font-size: 18px; margin: 0 0 15px; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    .muted, small { color: var(--muted); font-size: 13px; }
+    input, button, textarea { font: inherit; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0 12px;
+      border-radius: 10px;
+      border: 1px solid #40527e;
+      background: #0b1630;
+      color: white;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #559cff22;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      background: linear-gradient(135deg, #61adff, #5589ff);
+      color: #07152c;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px 4px 4px 0;
+      transition: .2s;
+    }
+    button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    button.secondary { background: #344568; color: white; }
+    button.danger { background: #a93e50; color: white; }
+    button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 130px; }
+    .hidden { display: none !important; }
+    .status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #202e50;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+    .good { color: var(--green); }
+    .bad { color: var(--red); }
+    .item {
+      padding: 14px;
+      background: linear-gradient(135deg, #1b2b4e, #172541);
+      border: 1px solid #2b406b;
+      border-radius: 13px;
+      margin: 10px 0;
+      overflow-wrap: anywhere;
+    }
+    .item img {
+      max-width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 9px;
+      display: block;
+      margin: 10px 0;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #33476f;
+      font-size: 12px;
+    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
+    nav button { flex: 1; min-width: 100px; background: #263a61; color: #eaf1ff; }
+    nav button.active {
+      background: linear-gradient(135deg, #61adff, #5589ff);
+      color: #07152c;
+    }
+    label { font-size: 13px; color: var(--muted); }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { font-size: 22px; margin-bottom: 5px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 15px 0;
+    }
+    .stat {
+      padding: 16px;
+      border-radius: 15px;
+      border: 1px solid #ffffff18;
+      min-height: 112px;
+      box-shadow: 0 8px 22px #0002;
+    }
+    .stat .ico { font-size: 22px; margin-bottom: 9px; }
+    .stat .num { font-size: 25px; font-weight: 800; line-height: 1.2; margin: 4px 0; }
+    .stat .cap { font-size: 12px; color: #e5edffcc; }
+    .sblue { background: linear-gradient(135deg, #2864b7, #23417e); }
+    .scyan { background: linear-gradient(135deg, #167f9b, #15516f); }
+    .spurple { background: linear-gradient(135deg, #6846b6, #3c347d); }
+    .sgreen { background: linear-gradient(135deg, #16865f, #155b57); }
+    .sorange { background: linear-gradient(135deg, #b96a2b, #754329); }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title h2 { margin: 0; }
+    .login-wrap { max-width: 470px; margin: 7vh auto; }
+    .login-logo { font-size: 34px; margin-bottom: 10px; }
+    .dashboard-note {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #17294a;
+      border: 1px solid #2a416d;
+      color: #cbd8f5;
+      font-size: 13px;
+    }
+    a { color: #7bb4ff; }
+    @media (max-width: 760px) {
+      main { margin: 14px auto; padding: 0 11px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .stat { min-height: 105px; padding: 13px; }
+      .stat .num { font-size: 22px; }
+      .card { padding: 15px; margin: 10px 0; }
+      header { padding: 14px 12px; }
+      h1 { font-size: 18px; }
+    }
+    @media (max-width: 360px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat .num { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <div class="brand">
+        <div class="logo">📍</div>
+        <div>
+          <h1>Photo Location App</h1>
+          <p>Photo access • User management • Secure payment approval</p>
+        </div>
+      </div>
+      <span id="panelBadge" class="pill">LOGIN</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="globalMsg" class="status hidden"></div>
+
+    <div id="setupNotice" class="card hidden">
+      <h2>Appwrite setup required</h2>
+      <p class="muted">Fill in your Appwrite endpoint, projectId, databaseId, collection IDs, and bucket IDs in APPWRITE_CONFIG below.</p>
+    </div>
+
+    <div id="loginCard" class="card login-wrap">
+      <div class="login-logo">🔐</div>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to manage your photo location account.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" placeholder="Email address">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+      <button id="loginBtn" style="width:100%;margin:8px 0">Login securely →</button>
+      <div id="loginMsg" class="status">Checking saved login session…</div>
+      <p class="muted">Only an administrator can create user accounts. There is no public sign-up.</p>
+    </div>
+
+    <div id="appArea" class="hidden">
+      <div class="card">
+        <div class="hero">
+          <div>
+            <h2 id="welcome">Dashboard</h2>
+            <div class="muted" id="roleText"></div>
+          </div>
+          <button class="secondary" id="logoutBtn">↪ Logout</button>
+        </div>
+        <nav id="adminNav" class="hidden">
+          <button data-view="usersView" class="active">👥 Users</button>
+          <button data-view="photosView">🖼 Photos</button>
+          <button data-view="paymentsView">💳 Payments</button>
+        </nav>
+      </div>
+
+      <section id="usersView" class="hidden">
+        <div class="hero">
+          <div>
+            <h2>Dashboard overview</h2>
+            <p class="muted">Your account activity at a glance</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat sblue"><div class="ico">👥</div><div class="num" id="statUsers">—</div><div class="cap">Total users</div></div>
+          <div class="stat scyan"><div class="ico">📸</div><div class="num" id="statPhotos">—</div><div class="cap">Photos in library</div></div>
+          <div class="stat spurple"><div class="ico">⏳</div><div class="num" id="statPending">—</div><div class="cap">Pending requests</div></div>
+          <div class="stat sgreen"><div class="ico">💰</div><div class="num" id="statEarnings">AED 0.00</div><div class="cap">Total approved earnings</div></div>
+        </div>
+        <div class="dashboard-note">✨ Manage users, upload location photos and review payment requests from the tabs above. Customer photos remain locked until payment approval.</div>
+        <div class="card">
+          <h2>➕ Create a new user</h2>
+          <div class="row">
+            <div><label for="newName">Name</label><input id="newName" placeholder="User name"></div>
+            <div><label for="newEmail">Email</label><input id="newEmail" type="email" placeholder="User email"></div>
+          </div>
+          <label for="newPassword">Temporary password (minimum 8 characters)</label>
+          <input id="newPassword" type="password" placeholder="Temporary password">
+          <button id="createUserBtn">＋ Create user</button>
+          <div id="userMsg" class="status hidden"></div>
+        </div>
+        <div class="card">
+          <div class="section-title"><h2>👥 Users list</h2><span class="pill">Registered accounts</span></div>
+          <div id="usersList" class="muted">Loading users…</div>
+        </div>
+      </section>
+
+      <section id="photosView" class="hidden">
+        <div class="stats">
+          <div class="stat scyan"><div class="ico">🖼</div><div class="num" id="statPhotos2">—</div><div class="cap">Photo library</div></div>
+          <div class="stat sorange"><div class="ico">📍</div><div class="num">GPS</div><div class="cap">Location details</div></div>
+        </div>
+        <div class="card">
+          <h2>⬆ Upload a photo</h2>
+          <label for="photoName">Photo name</label>
+          <input id="photoName" placeholder="Photo name">
+          <label for="photoLocation">Location / details</label>
+          <textarea id="photoLocation" rows="2" placeholder="Location and details"></textarea>
+          <label for="photoPrice">Price (AED)</label>
+          <input id="photoPrice" type="number" min="0" step="1" placeholder="Price">
+          <label for="photoFile">Photo file</label>
+          <input id="photoFile" type="file" accept="image/*">
+          <button id="uploadPhotoBtn">Upload photo</button>
+          <div id="photoMsg" class="status hidden"></div>
+        </div>
+        <div class="card">
+          <div class="section-title"><h2>🖼 Photo library</h2><span class="pill">Admin preview</span></div>
+          <div id="adminPhotos">Loading photos…</div>
+        </div>
+      </section>
+
+      <section id="paymentsView" class="hidden">
+        <div class="stats">
+          <div class="stat spurple"><div class="ico">💳</div><div class="num" id="statPending2">—</div><div class="cap">Pending requests</div></div>
+          <div class="stat sgreen"><div class="ico">💵</div><div class="num" id="statEarnings2">AED 0.00</div><div class="cap">Approved earnings</div></div>
+        </div>
+        <div class="card">
+          <h2>💳 Payment requests</h2>
+          <div id="paymentsList">Loading payment requests…</div>
+        </div>
+      </section>
+
+      <section id="userView" class="hidden">
+        <div class="card">
+          <h2>🔒 Available photos</h2>
+          <p class="muted">Photos unlock only after your payment has been approved.</p>
+          <div id="userPhotos">Loading photos…</div>
+        </div>
+        <div class="card">
+          <h2>🧾 My payment requests</h2>
+          <div id="myPayments">Loading…</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { Client, Account, Databases, Storage, Functions, ID, Query } from "https://cdn.jsdelivr.net/npm/appwrite@16.0.2/+esm";
+
+    const APPWRITE_CONFIG = {
+      endpoint: "https://fra.cloud.appwrite.io/v1",
+      projectId: "6b276f07001c5b427e2f",
+      databaseId: "6b27e8fe000b7476b67b",
+      collections: {
+        users: "6b27e968003c2a93c103",
+        photos: "6b2809a8003c4589a139",
+        payments: "6b282ffb003c06c8ed83",
+        unlocks: "6b28318a00078cd06ddd"
+      },
+      buckets: { photos: "6b28037a003b99fac184", proofs: "payment_proofs_bucket" },
+      functionId: "6b2866700030f4ab6f24"
+    };
+
+    const configReady = Boolean(APPWRITE_CONFIG.endpoint && APPWRITE_CONFIG.projectId && APPWRITE_CONFIG.databaseId);
+    const $ = id => document.getElementById(id);
+    const show = (id, yes = true) => $(id).classList.toggle("hidden", !yes);
+    const msg = (id, text, bad = false) => {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = "status " + (bad ? "bad" : "good");
+    };
+    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const client = new Client()
+      .setEndpoint(APPWRITE_CONFIG.endpoint)
+      .setProject(APPWRITE_CONFIG.projectId);
+    const account = new Account(client);
+    const databases = new Databases(client);
+    const storage = new Storage(client);
+    const functions = new Functions(client);
+
+    let currentUser = null;
+    let isAdmin = false;
+    let photoCache = {};
+    let pollTimer = null;
+
+    if (!configReady) {
+      show("setupNotice", true);
+      $("loginBtn").disabled = true;
+      msg("loginMsg", "Appwrite configuration is incomplete.", true);
+    }
+
+    async function callFn(action, payload) {
+      const exec = await functions.createExecution(APPWRITE_CONFIG.functionId, JSON.stringify({ ...payload, action }), false);
+      let body = {};
+      try {
+        body = exec.responseBody ? JSON.parse(exec.responseBody) : {};
+      } catch (_) {}
+      if (exec.responseStatusCode >= 400 || body.error) {
+        throw new Error(body.error || "Function execution failed.");
+      }
+      return body;
+    }
+
+    function stopListeners() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    $("loginBtn").onclick = async () => {
+      if (!configReady) return;
+      $("loginBtn").disabled = true;
+      try {
+        await account.createEmailPasswordSession($("email").value.trim(), $("password").value);
+        await initSession();
+      } catch (e) {
+        msg("loginMsg", e.message, true);
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    };
+
+    $("logoutBtn").onclick = async () => {
+      stopListeners();
+      try { await account.deleteSession("current"); } catch (_) {}
+      currentUser = null;
+      isAdmin = false;
+      show("loginCard", true);
+      show("appArea", false);
+      show("globalMsg", false);
+      $("panelBadge").textContent = "LOGIN";
+      $("password").value = "";
+      msg("loginMsg", "You are logged out.");
+    };
+
+    $("createUserBtn").onclick = async () => {
+      const btn = $("createUserBtn");
+      btn.disabled = true;
+      try {
+        const name = $("newName").value.trim();
+        const email = $("newEmail").value.trim();
+        const password = $("newPassword").value;
+        if (!email || password.length < 8) {
+          throw new Error("Enter an email and a password of at least 8 characters.");
+        }
+        await callFn("createUser", { name, email, password });
+        $("newName").value = $("newEmail").value = $("newPassword").value = "";
+        msg("userMsg", "User created successfully.");
+        await loadAdminUsers();
+      } catch (e) {
+        msg("userMsg", e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $("uploadPhotoBtn").onclick = async () => {
+      const btn = $("uploadPhotoBtn");
+      btn.disabled = true;
+      try {
+        const file = $("photoFile").files[0];
+        const name = $("photoName").value.trim();
+        if (!file || !name) throw new Error("Enter a photo name and choose an image.");
+        if (file.size > 12 * 1024 * 1024) throw new Error("Image must be smaller than 12 MB.");
+
+        const photoId = ID.unique();
+        const uploaded = await storage.createFile(APPWRITE_CONFIG.buckets.photos, photoId, file);
+        const imageURL = storage.getFileView(APPWRITE_CONFIG.buckets.photos, uploaded.$id).toString();
+
+        await databases.createDocument(APPWRITE_CONFIG.databaseId, APPWRITE_CONFIG.collections.photos, photoId, {
+          name,
+          location: $("photoLocation").value.trim(),
+          price: Math.round(Number($("photoPrice").value || 0)),
+          photoURL: imageURL,
+          storagePath: uploaded.$id
+        });
+
+        $("photoName").value = $("photoLocation").value = $("photoPrice").value = "";
+        $("photoFile").value = "";
+        msg("photoMsg", "Photo uploaded successfully.");
+        await loadPhotos();
+      } catch (e) {
+        msg("photoMsg", e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $("adminNav").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn) return;
+      const view = btn.dataset.view;
+      ["usersView", "photosView", "paymentsView", "userView"].forEach(id => show(id, false));
+      show(view, true);
+      $("adminNav").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    });
+
+    async function loadAdminUsers() {
+      const res = await databases.listDocuments(
+        APPWRITE_CONFIG.databaseId,
+        APPWRITE_CONFIG.collections.users,
+        [Query.limit(100)]
+      );
+      const docs = res.documents || [];
+      $("usersList").innerHTML = docs.map(u => `
+        <div class="item">
+          <b>${escapeHtml(u.name || u.email || u.$id)}</b><br>
+          <small>${escapeHtml(u.email || "")} • ${u.active === false ? "Inactive" : "Active"}</small><br>
+          <button class="secondary" data-status="${u.$id}" data-active="${u.active === false ? "true" : "false"}">
+            ${u.active === false ? "Activate" : "Deactivate"}
+          </button>
+          <button class="danger" data-delete="${u.$id}">Delete</button>
+        </div>
+      `).join("") || "No users yet.";
+
+      $("usersList").onclick = async e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        try {
+          if (btn.dataset.status) {
+            await callFn("setStatus", {
+              uid: btn.dataset.status,
+              active: btn.dataset.active === "true"
+            });
+            await loadAdminUsers();
+          }
+          if (btn.dataset.delete && confirm("Delete this user?")) {
+            await callFn("deleteUser", { uid: btn.dataset.delete });
+            await loadAdminUsers();
+          }
+        } catch (err) {
+          msg("globalMsg", err.message, true);
+        }
+      };
+
+      $("statUsers").textContent = docs.length;
+    }
+
+    function photoCard(id, p, admin = false, unlocked = false) {
+      const safeName = escapeHtml(p.name || "Photo");
+      const loc = escapeHtml(p.location || "");
+      const price = Number(p.price || 0);
+      const img = unlocked && p.photoURL ? `<img src="${escapeHtml(p.photoURL)}" alt="${safeName}">` : "";
+      return `
+        <div class="item">
+          <b>${safeName}</b>
+          <p>${loc}</p>
+          <span class="pill">Price: AED ${price.toFixed(2)}</span>
+          ${img}
+          ${admin
+            ? `<p><button class="danger" data-photo-delete="${id}">Delete photo</button></p>`
+            : `<p><button data-photo-pay="${id}" data-price="${price}">${unlocked ? "Open photo" : "🔒 Request access / Pay"}</button></p>`
+          }
+        </div>
+      `;
+    }
+
+    async function loadPhotos() {
+      const res = await databases.listDocuments(
+        APPWRITE_CONFIG.databaseId,
+        APPWRITE_CONFIG.collections.photos,
+        [Query.limit(100)]
+      );
+      photoCache = Object.fromEntries((res.documents || []).map(d => [d.$id, d]));
+
+      if (isAdmin) {
+        $("adminPhotos").innerHTML = Object.entries(photoCache)
+          .map(([id, p]) => photoCard(id, p, true, true))
+          .join("") || "No photos uploaded.";
+        $("statPhotos").textContent = Object.keys(photoCache).length;
+        $("statPhotos2").textContent = Object.keys(photoCache).length;
+
+        $("adminPhotos").onclick = async e => {
+          const btn = e.target.closest("button[data-photo-delete]");
+          if (!btn) return;
+          const id = btn.dataset.photoDelete;
+          if (id && confirm("Delete this photo?")) {
+            try {
+              const doc = photoCache[id];
+              if (doc?.storagePath) {
+                await storage.deleteFile(APPWRITE_CONFIG.buckets.photos, doc.storagePath).catch(() => {});
+              }
+              await databases.deleteDocument(APPWRITE_CONFIG.databaseId, APPWRITE_CONFIG.collections.photos, id);
+              await loadPhotos();
+            } catch (err) {
+              msg("globalMsg", err.message, true);
+            }
+          }
+        };
+      }
+
+      const unlockRes = await databases.listDocuments(
+        APPWRITE_CONFIG.databaseId,
+        APPWRITE_CONFIG.collections.unlocks,
+        [Query.equal("uid", currentUser.$id), Query.limit(100)]
+      ).catch(() => ({ documents: [] }));
+
+      const unlockedSet = new Set(
+        (unlockRes.documents || []).filter(d => d.unlocked === true).map(d => d.photoid)
+      );
+
+      $("userPhotos").innerHTML = Object.entries(photoCache)
+        .map(([id, p]) => photoCard(id, p, false, unlockedSet.has(id)))
+        .join("") || "No photos available.";
+
+      $("userPhotos").onclick = async e => {
+        const btn = e.target.closest("button[data-photo-pay]");
+        if (!btn) return;
+        const id = btn.dataset.photoPay;
+        const p = photoCache[id];
+        if (unlockedSet.has(id) && p?.photoURL) {
+          window.open(p.photoURL, "_blank", "noopener");
+          return;
+        }
+        const file = document.createElement("input");
+        file.type = "file";
+        file.accept = "image/*";
+        file.onchange = async () => {
+          try {
+            const proof = file.files[0];
+            if (!proof) return;
+            if (proof.size > 10 * 1024 * 1024) throw new Error("Proof image must be smaller than 10 MB.");
+            const paymentId = ID.unique();
+            const uploaded = await storage.createFile(APPWRITE_CONFIG.buckets.proofs, paymentId, proof);
+            const proofURL = storage.getFileView(APPWRITE_CONFIG.buckets.proofs, uploaded.$id).toString();
+            await databases.createDocument(APPWRITE_CONFIG.databaseId, APPWRITE_CONFIG.collections.payments, paymentId, {
+              uid: currentUser.$id,
+              photoid: id,
+              price: Number(p.price || 0),
+              storagepath: uploaded.$id,
+              proofURL,
+              status: "pending"
+            }, [`read("user:${currentUser.$id}")`]);
+            alert("Payment proof submitted. Admin approval is pending.");
+            await loadMyPayments();
+            if (isAdmin) await loadAdminPayments();
+          } catch (err) {
+            alert(err.message);
+          }
+        };
+        file.click();
+      };
+    }
+
+    async function loadAdminPayments() {
+      const res = await databases.listDocuments(
+        APPWRITE_CONFIG.databaseId,
+        APPWRITE_CONFIG.collections.payments,
+        [Query.limit(100)]
+      );
+      const payments = res.documents || [];
+      const pending = payments.filter(p => p.status === "pending");
+      const earned = payments
+        .filter(p => p.status === "approved")
+        .reduce((sum, p) => sum + Number(p.price || 0), 0);
+
+      $("paymentsList").innerHTML = payments.map(p => `
+        <div class="item">
+          <b>Photo: ${escapeHtml(p.photoid)}</b>
+          <p>User: ${escapeHtml(p.uid)} • Amount: AED ${Number(p.price || 0).toFixed(2)} • Status: <span class="pill">${escapeHtml(p.status)}</span></p>
+          ${p.proofURL ? `<a href="${escapeHtml(p.proofURL)}" target="_blank" rel="noopener">View payment proof</a>` : ""}
+          ${p.status === "pending"
+            ? `<p><button data-approve="${p.$id}">Approve</button><button class="danger" data-reject="${p.$id}">Reject</button></p>`
+            : ""
+          }
+        </div>
+      `).join("") || "No payment requests.";
+
+      ["statPending", "statPending2"].forEach(id => $(id).textContent = pending.length);
+      ["statEarnings", "statEarnings2"].forEach(id => $(id).textContent = "AED " + earned.toFixed(2));
+
+      $("paymentsList").onclick = async e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        try {
+          if (btn.dataset.approve) {
+            await callFn("approve", { paymentId: btn.dataset.approve });
+            await loadAdminPayments();
+            await loadPhotos();
+          }
+          if (btn.dataset.reject) {
+            await callFn("reject", { paymentId: btn.dataset.reject });
+            await loadAdminPayments();
+          }
+        } catch (err) {
+          msg("globalMsg", err.message, true);
+        }
+      };
+    }
+
+    async function loadMyPayments() {
+      const res = await databases.listDocuments(
+        APPWRITE_CONFIG.databaseId,
+        APPWRITE_CONFIG.collections.payments,
+        [Query.equal("uid", currentUser.$id), Query.limit(100)]
+      );
+      const docs = res.documents || [];
+      $("myPayments").innerHTML = docs.map(p => `
+        <div class="item">
+          Photo: ${escapeHtml(p.photoid)} • AED ${Number(p.price || 0).toFixed(2)} • <b>${escapeHtml(p.status)}</b>
+        </div>
+      `).join("") || "No payment requests yet.";
+    }
+
+    async function initSession() {
+      stopListeners();
+      try {
+        currentUser = await account.get();
+        const labels = currentUser.labels || [];
+        isAdmin = labels.includes("admin");
+        const profile = await databases.getDocument(
+          APPWRITE_CONFIG.databaseId,
+          APPWRITE_CONFIG.collections.users,
+          currentUser.$id
+        ).catch(() => null);
+
+        if (!isAdmin && (!profile || profile.active === false)) { 
+
+          currentUser = null;
+          msg("loginMsg", "Account is inactive or not registered.", true);
+          show("loginCard", true);
+          show("appArea", false);
+          return;
+        }
+
+        show("loginCard", false);
+        show("appArea", true);
+        show("adminNav", isAdmin);
+        $("panelBadge").textContent = isAdmin ? "ADMIN PANEL" : "USER PANEL";
+        $("welcome").textContent = "Welcome " + (currentUser.name || currentUser.email);
+        $("roleText").textContent = isAdmin ? "Administrator dashboard" : "User dashboard";
+        ["usersView", "photosView", "paymentsView", "userView"].forEach(id => show(id, false));
+
+        if (isAdmin) {
+          show("usersView", true);
+          await Promise.all([loadAdminUsers(), loadPhotos(), loadAdminPayments()]);
+          pollTimer = setInterval(() => {
+            loadAdminUsers().catch(console.error);
+            loadPhotos().catch(console.error);
+            loadAdminPayments().catch(console.error);
+          }, 15000);
+        } else {
+          show("userView", true);
+          await Promise.all([loadPhotos(), loadMyPayments()]);
+          pollTimer = setInterval(() => {
+            loadPhotos().catch(console.error);
+            loadMyPayments().catch(console.error);
+          }, 15000);
+        }
+      } catch (e) {
+        currentUser = null;
+        show("loginCard", true);
+        show("appArea", false);
+        $("panelBadge").textContent = "LOGIN";
+        msg("loginMsg", "Please log in. If you were already logged in, check your internet connection or whether the Appwrite session has expired.", true);
+      }
+    }
+
+    if (configReady) initSession();
+  </script>
+</body>
+</html>
