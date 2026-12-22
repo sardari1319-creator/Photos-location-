@@ -722,7 +722,7 @@
         ).catch(() => null);
 
         if (!isAdmin && (!profile || profile.active === false)) { 
-(() => {});
+
           currentUser = null;
           msg("loginMsg", "Account is inactive or not registered.", true);
           show("loginCard", true);
